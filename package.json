@@ -1,0 +1,9 @@
+{
+  "name": "kellys-hotel",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Kelly's Hotel — monorepo. Vercel deploys the web/ app (Vite SPA).",
+  "scripts": {
+    "build": "npm --prefix web run build"
+  }
+}
