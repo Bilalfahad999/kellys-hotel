@@ -1,0 +1,27 @@
+{
+  "name": "kellys-hotel-studio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Kelly's Hotel — Sanity Studio (content management)",
+  "type": "module",
+  "scripts": {
+    "dev": "sanity dev",
+    "start": "sanity start",
+    "build": "sanity build",
+    "deploy": "sanity deploy",
+    "typegen": "sanity schema extract && sanity typegen generate"
+  },
+  "dependencies": {
+    "@sanity/orderable-document-list": "^1.2.7",
+    "@sanity/vision": "^3.57.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "sanity": "^3.57.0",
+    "styled-components": "^6.1.12"
+  },
+  "devDependencies": {
+    "@sanity/cli": "^3.57.0",
+    "@types/react": "^18.3.3",
+    "typescript": "^5.5.4"
+  }
+}

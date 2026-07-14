@@ -1,0 +1,8 @@
+# Kelly's Hotel — robots.txt
+User-agent: *
+Allow: /
+
+# No private areas to block. Booking/enquiry are public.
+Disallow: /*?*        # avoid crawling arbitrary query-string variants
+
+Sitemap: https://kellyshotel.com.au/sitemap.xml

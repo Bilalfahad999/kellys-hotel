@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Kelly's Hotel — Component Library</title>
+<link rel="stylesheet" href="tokens.css" />
+<style>
+  /* ============ Base ============ */
+  *,*::before,*::after{box-sizing:border-box}
+  body{margin:0;background:var(--color-bg);color:var(--color-text);font-family:var(--font-sans);font-size:var(--text-base);line-height:var(--leading-relaxed);-webkit-font-smoothing:antialiased}
+  h1,h2,h3,h4{font-family:var(--font-display);color:var(--color-heading);line-height:var(--leading-tight);margin:0}
+  .wrap{max-width:var(--container);margin:0 auto;padding:0 var(--space-6)}
+  .eyebrow{font-family:var(--font-script);font-size:var(--text-xs);text-transform:uppercase;letter-spacing:var(--tracking-widest);color:var(--color-accent-text)}
+  .sg-section{padding:var(--space-16) 0;border-bottom:1px solid var(--color-border)}
+  .sg-h{font-size:var(--text-3xl);margin:var(--space-2) 0 var(--space-8);font-weight:600}
+  .row{display:flex;flex-wrap:wrap;gap:var(--space-4);align-items:center}
+  .grid{display:grid;gap:var(--space-6)}
+  @media(min-width:768px){.grid-3{grid-template-columns:repeat(3,1fr)}.grid-2{grid-template-columns:repeat(2,1fr)}}
+  .muted{color:var(--color-text-muted)}
+  .subtle{color:var(--color-text-subtle);font-size:var(--text-sm)}
+
+  /* ============ Buttons ============ */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--space-2);min-height:44px;padding:0 var(--space-6);font-family:var(--font-sans);font-weight:600;font-size:var(--text-base);border-radius:var(--radius-md);border:1.5px solid transparent;cursor:pointer;text-decoration:none;transition:background-color var(--dur) var(--ease-warm),color var(--dur) var(--ease-warm),box-shadow var(--dur) var(--ease-warm),transform var(--dur) var(--ease-warm)}
+  .btn:focus-visible{outline:2px solid var(--brass-500);outline-offset:2px}
+  .btn:active{transform:translateY(1px)}
+  .btn--primary{background:var(--color-primary);color:#fff}
+  .btn--primary:hover{background:var(--color-primary-hover)}
+  .btn--gold{background:var(--brass-500);color:var(--ink-900);box-shadow:var(--shadow-brass)}
+  .btn--gold:hover{background:var(--brass-600)}
+  .btn--wine{background:var(--wine-600);color:#fff}
+  .btn--wine:hover{background:var(--wine-700)}
+  .btn--outline{background:transparent;border-color:var(--green-600);color:var(--green-700)}
+  .btn--outline:hover{background:var(--green-600);color:#fff}
+  .btn--ghost{background:transparent;color:var(--green-700)}
+  .btn--ghost:hover{background:var(--green-50)}
+  .btn[disabled]{background:var(--taupe-400);color:#fff;border-color:transparent;cursor:not-allowed;box-shadow:none;opacity:.9}
+  .btn--sm{min-height:36px;font-size:var(--text-sm);padding:0 var(--space-4)}
+  .btn--lg{min-height:52px;font-size:var(--text-lg);padding:0 var(--space-8)}
+  .btn__spin{width:16px;height:16px;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+
+  /* ============ Badges / chips ============ */
+  .chip{display:inline-flex;align-items:center;gap:6px;font-size:var(--text-xs);font-weight:600;padding:4px 10px;border-radius:var(--radius-full);letter-spacing:.02em}
+  .chip--diet{background:var(--green-50);color:var(--green-700);border:1px solid var(--green-200)}
+  .chip--price{background:var(--brass-100);color:var(--brass-800)}
+  .chip--fav{background:var(--wine-600);color:#fff}
+  .chip--clay{background:#F6E7DE;color:var(--clay-600)}
+
+  /* ============ Cards ============ */
+  .card{background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-lg);box-shadow:var(--shadow-sm);overflow:hidden;transition:box-shadow var(--dur) var(--ease-warm),transform var(--dur) var(--ease-warm);cursor:pointer}
+  .card:hover{box-shadow:var(--shadow-md);transform:translateY(-2px)}
+  .card__media{aspect-ratio:16/10;background:linear-gradient(135deg,var(--green-500),var(--green-700));position:relative}
+  .card__media--deck{background:linear-gradient(135deg,var(--green-400),var(--green-700))}
+  .card__media--wine{background:linear-gradient(135deg,var(--wine-500),var(--wine-700))}
+  .card__media--brass{background:linear-gradient(135deg,var(--brass-400),var(--brass-600))}
+  .card__body{padding:var(--space-6)}
+  .card__title{font-size:var(--text-2xl);font-weight:600;margin:var(--space-1) 0 var(--space-2)}
+  .card__accent{height:4px;background:var(--wine-600)}
+  .link-arrow{display:inline-flex;align-items:center;gap:6px;color:var(--green-700);font-weight:600;font-size:var(--text-sm);text-decoration:none}
+  .link-arrow:hover{color:var(--brass-700)}
+
+  /* menu item row */
+  .menu-row{display:flex;align-items:baseline;gap:12px;padding:var(--space-4) 0;border-bottom:1px dashed var(--color-border)}
+  .menu-row__lead{flex:1;border-bottom:1px dotted var(--taupe-400);transform:translateY(-4px)}
+  .menu-row__name{font-family:var(--font-display);font-size:var(--text-lg);color:var(--color-heading)}
+  .menu-row__price{font-family:var(--font-display);font-weight:600;color:var(--brass-700)}
+
+  /* testimonial */
+  .quote{background:var(--cream-100);border-radius:var(--radius-lg);padding:var(--space-8)}
+  .quote__mark{font-family:var(--font-display);font-size:56px;line-height:.6;color:var(--brass-400)}
+  .stars{color:var(--brass-500);letter-spacing:2px}
+
+  /* event */
+  .event{display:flex;gap:var(--space-4);background:#fff;border:1px solid var(--color-border);border-radius:var(--radius-lg);padding:var(--space-5);box-shadow:var(--shadow-sm)}
+  .event__date{flex:0 0 64px;text-align:center;background:var(--green-600);color:#fff;border-radius:var(--radius-md);padding:var(--space-2)}
+  .event__day{font-family:var(--font-display);font-size:var(--text-2xl);font-weight:600;display:block}
+  .event__mon{font-size:var(--text-xs);text-transform:uppercase;letter-spacing:var(--tracking-wide)}
+
+  /* ============ Forms ============ */
+  .field{margin-bottom:var(--space-5)}
+  .field label{display:block;font-size:var(--text-sm);font-weight:600;color:var(--ink-800);margin-bottom:6px}
+  .field .req{color:var(--brass-700)}
+  .input{width:100%;min-height:48px;padding:0 var(--space-4);font-size:var(--text-base);font-family:var(--font-sans);color:var(--ink-800);background:#fff;border:1.5px solid var(--color-border);border-radius:var(--radius-md)}
+  textarea.input{padding-top:12px;min-height:110px;resize:vertical}
+  .input::placeholder{color:var(--taupe-400)}
+  .input:focus{outline:none;border-color:var(--green-600);box-shadow:0 0 0 3px var(--green-100)}
+  .input--error{border-color:var(--wine-400)}
+  .input--error:focus{box-shadow:0 0 0 3px var(--wine-100)}
+  .help{font-size:var(--text-sm);color:var(--stone-500);margin-top:6px}
+  .err{display:flex;align-items:center;gap:6px;font-size:var(--text-sm);color:var(--wine-600);margin-top:6px}
+  .form-card{background:#fff;border:1px solid var(--color-border);border-radius:var(--radius-xl);box-shadow:var(--shadow-md);padding:var(--space-8)}
+  .stepper{display:inline-flex;align-items:center;border:1.5px solid var(--color-border);border-radius:var(--radius-md);overflow:hidden}
+  .stepper button{width:44px;height:44px;background:#fff;border:none;cursor:pointer;font-size:var(--text-xl);color:var(--green-700)}
+  .stepper button:hover{background:var(--green-50)}
+  .stepper span{min-width:48px;text-align:center;font-weight:600}
+  .checkbox{display:flex;align-items:center;gap:10px;font-size:var(--text-sm)}
+  .checkbox input{width:20px;height:20px;accent-color:var(--green-600)}
+
+  /* ============ Header ============ */
+  .hdr{position:sticky;top:0;z-index:var(--z-header);background:rgba(251,248,242,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--color-border)}
+  .hdr__in{display:flex;align-items:center;justify-content:space-between;gap:var(--space-6);height:76px}
+  .brand{font-family:var(--font-display);font-size:var(--text-2xl);font-weight:600;color:var(--green-700);text-decoration:none;line-height:1}
+  .brand small{display:block;font-family:var(--font-script);font-size:10px;letter-spacing:var(--tracking-widest);color:var(--brass-700);text-transform:uppercase}
+  .nav{display:none;gap:var(--space-6)}
+  .nav a{color:var(--ink-800);text-decoration:none;font-weight:500;font-size:var(--text-sm);position:relative;padding:6px 0}
+  .nav a::after{content:"";position:absolute;left:0;right:100%;bottom:0;height:2px;background:var(--brass-500);transition:right var(--dur) var(--ease-warm)}
+  .nav a:hover{color:var(--green-700)}
+  .nav a:hover::after,.nav a.active::after{right:0}
+  @media(min-width:900px){.nav{display:flex}}
+
+  /* ============ Footer ============ */
+  .ftr{background:var(--green-800);color:var(--cream-50);border-top:3px solid var(--brass-500)}
+  .ftr a{color:var(--cream-100);text-decoration:none;font-size:var(--text-sm)}
+  .ftr a:hover{color:var(--brass-300)}
+  .ftr__grid{display:grid;gap:var(--space-8);padding:var(--space-16) 0 var(--space-8)}
+  @media(min-width:768px){.ftr__grid{grid-template-columns:1.4fr 1fr 1fr 1fr}}
+  .ftr h4{color:var(--cream-50);font-size:var(--text-sm);text-transform:uppercase;letter-spacing:var(--tracking-wide);font-family:var(--font-sans);margin-bottom:var(--space-4)}
+  .ftr ul{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+  .ftr__legal{border-top:1px solid rgba(255,255,255,.12);padding:var(--space-5) 0;font-size:var(--text-xs);color:var(--taupe-400);display:flex;flex-wrap:wrap;gap:var(--space-4);justify-content:space-between}
+
+  /* swatches */
+  .sw{border-radius:var(--radius-md);height:72px;box-shadow:var(--shadow-xs)}
+  .sw-wrap{display:grid;gap:6px;font-size:var(--text-xs)}
+  .scale{display:grid;grid-template-columns:repeat(5,1fr);gap:var(--space-4)}
+  @media(max-width:640px){.scale{grid-template-columns:repeat(2,1fr)}}
+  .page-head{padding:var(--space-16) 0 var(--space-8)}
+  .icon{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+</style>
+</head>
+<body>
+
+<!-- ===== HEADER PREVIEW ===== -->
+<header class="hdr">
+  <div class="wrap hdr__in">
+    <a class="brand" href="#">Kelly's<small>Est. 1917 · Cranbourne</small></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="#" class="active">Eat &amp; Drink</a>
+      <a href="#">Drive-Thru</a>
+      <a href="#">Functions &amp; Events</a>
+      <a href="#">What's On</a>
+      <a href="#">Gift Cards</a>
+    </nav>
+    <div class="row" style="gap:var(--space-3)">
+      <a class="btn btn--ghost btn--sm" href="tel:0359961004" aria-label="Call Kelly's Hotel">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      </a>
+      <a class="btn btn--primary btn--sm" href="#">Book a Table</a>
+    </div>
+  </div>
+</header>
+
+<div class="wrap page-head">
+  <p class="eyebrow">Design System v1.0</p>
+  <h1 style="font-size:var(--text-5xl);font-weight:600">Component Library</h1>
+  <p class="muted" style="max-width:var(--prose)">Every reusable pattern for Kelly's Hotel, rendered from the shared design tokens. Build and verify components here before designing any page.</p>
+</div>
+
+<!-- ===== COLOR ===== -->
+<section class="sg-section"><div class="wrap">
+  <p class="eyebrow">Foundations</p><h2 class="sg-h">Color Palette</h2>
+  <div class="grid grid-3">
+    <div>
+      <p class="subtle">Primary · Heritage Green</p>
+      <div class="scale" style="grid-template-columns:repeat(5,1fr)">
+        <div class="sw-wrap"><div class="sw" style="background:var(--green-100)"></div>100</div>
+        <div class="sw-wrap"><div class="sw" style="background:var(--green-300)"></div>300</div>
+        <div class="sw-wrap"><div class="sw" style="background:var(--green-500)"></div>500</div>
+        <div class="sw-wrap"><div class="sw" style="background:var(--green-600)"></div>600★</div>
+        <div class="sw-wrap"><div class="sw" style="background:var(--green-800)"></div>800</div>
+      </div>
+    </div>
+    <div>
+      <p class="subtle">Accent · Antique Brass</p>
+      <div class="scale">
+        <div class="sw-wrap"><div class="sw" style="background:var(--brass-100)"></div>100</div>
+        <div class="sw-wrap"><div class="sw" style="background:var(--brass-300)"></div>300</div>
+        <div class="sw-wrap"><div class="sw" style="background:var(--brass-500)"></div>500★</div>
+        <div class="sw-wrap"><div class="sw" style="background:var(--brass-700)"></div>700</div>
+        <div class="sw-wrap"><div class="sw" style="background:var(--brass-900)"></div>900</div>
+      </div>
+    </div>
+    <div>
+      <p class="subtle">Secondary · Oxblood Wine</p>
+      <div class="scale">
+        <div class="sw-wrap"><div class="sw" style="background:var(--wine-100)"></div>100</div>
+        <div class="sw-wrap"><div class="sw" style="background:var(--wine-300)"></div>300</div>
+        <div class="sw-wrap"><div class="sw" style="background:var(--wine-500)"></div>500</div>
+        <div class="sw-wrap"><div class="sw" style="background:var(--wine-600)"></div>600★</div>
+        <div class="sw-wrap"><div class="sw" style="background:var(--wine-800)"></div>800</div>
+      </div>
+    </div>
+  </div>
+  <div style="margin-top:var(--space-6)">
+    <p class="subtle">Warm Neutrals</p>
+    <div class="scale">
+      <div class="sw-wrap"><div class="sw" style="background:var(--cream-50);border:1px solid var(--color-border)"></div>cream-50</div>
+      <div class="sw-wrap"><div class="sw" style="background:var(--cream-100)"></div>cream-100</div>
+      <div class="sw-wrap"><div class="sw" style="background:var(--sand-300)"></div>sand-300</div>
+      <div class="sw-wrap"><div class="sw" style="background:var(--ink-700)"></div>ink-700</div>
+      <div class="sw-wrap"><div class="sw" style="background:var(--ink-900)"></div>ink-900</div>
+    </div>
+  </div>
+</div></section>
+
+<!-- ===== TYPE ===== -->
+<section class="sg-section"><div class="wrap">
+  <p class="eyebrow">Foundations</p><h2 class="sg-h">Typography</h2>
+  <p class="eyebrow">Est. 1917 — Marcellus eyebrow</p>
+  <h1 style="font-size:var(--text-6xl);font-weight:600;letter-spacing:var(--tracking-tight)">Your local since 1917</h1>
+  <h2 style="font-size:var(--text-4xl);font-weight:600;margin-top:var(--space-4)">Fraunces display — section title</h2>
+  <h3 style="font-size:var(--text-2xl);font-weight:500;margin-top:var(--space-3)">Card title in Fraunces 500</h3>
+  <p style="font-size:var(--text-lg);max-width:var(--prose);margin-top:var(--space-4)">Lead paragraph in Inter. A fourth-generation family pub, serving Cranbourne locals since 1917 — quality pub fare, a green beer garden, and a welcome that hasn't changed in a hundred years.</p>
+  <p style="max-width:var(--prose);margin-top:var(--space-3)" class="muted">Body copy in Inter at 16px with 1.625 line-height, capped near 68 characters per line for comfortable reading across generations of guests.</p>
+  <p class="subtle" style="margin-top:var(--space-3)">Meta / caption · Inter 14px · stone-500</p>
+</div></section>
+
+<!-- ===== BUTTONS ===== -->
+<section class="sg-section"><div class="wrap">
+  <p class="eyebrow">Actions</p><h2 class="sg-h">Buttons</h2>
+  <div class="row">
+    <button class="btn btn--primary">Book a Table</button>
+    <button class="btn btn--gold">Buy a Gift Card</button>
+    <button class="btn btn--wine">Enquire About a Function</button>
+    <button class="btn btn--outline">View Menu</button>
+    <button class="btn btn--ghost">Learn more</button>
+    <button class="btn btn--primary" disabled>Unavailable</button>
+    <button class="btn btn--primary"><span class="btn__spin" aria-hidden="true"></span>Booking…</button>
+  </div>
+  <div class="row" style="margin-top:var(--space-5)">
+    <button class="btn btn--primary btn--sm">Small</button>
+    <button class="btn btn--primary">Medium (44px)</button>
+    <button class="btn btn--primary btn--lg">Large</button>
+    <a class="link-arrow" href="#">Explore the bistro
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </div>
+</div></section>
+
+<!-- ===== BADGES ===== -->
+<section class="sg-section"><div class="wrap">
+  <p class="eyebrow">Feedback</p><h2 class="sg-h">Badges &amp; Chips</h2>
+  <div class="row">
+    <span class="chip chip--diet">GF</span>
+    <span class="chip chip--diet">Vegetarian</span>
+    <span class="chip chip--diet">Vegan</span>
+    <span class="chip chip--fav">Family Favourite</span>
+    <span class="chip chip--price">From $1,400</span>
+    <span class="chip chip--clay">Seasonal</span>
+  </div>
+</div></section>
+
+<!-- ===== CARDS ===== -->
+<section class="sg-section"><div class="wrap">
+  <p class="eyebrow">Modules</p><h2 class="sg-h">Cards</h2>
+  <div class="grid grid-3">
+    <!-- space card -->
+    <article class="card">
+      <div class="card__media card__media--deck"></div>
+      <div class="card__body">
+        <p class="eyebrow">The Spaces</p>
+        <h3 class="card__title">Alfresco Deck</h3>
+        <p class="muted" style="font-size:var(--text-sm)">80 seats under the Chinese Elms. Open late, seven days.</p>
+        <a class="link-arrow" href="#" style="margin-top:var(--space-4)">Explore
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+    </article>
+    <!-- function card -->
+    <article class="card">
+      <div class="card__accent"></div>
+      <div class="card__body">
+        <div class="row" style="justify-content:space-between">
+          <p class="eyebrow">Functions</p><span class="chip chip--price">From $1,400</span>
+        </div>
+        <h3 class="card__title">Birthdays &amp; Celebrations</h3>
+        <p class="muted" style="font-size:var(--text-sm)">Private room, bar tab &amp; platters. Tell us your date — we'll call you back.</p>
+        <button class="btn btn--wine btn--sm" style="margin-top:var(--space-4)">Enquire now</button>
+      </div>
+    </article>
+    <!-- gift card -->
+    <article class="card">
+      <div class="card__media card__media--brass"></div>
+      <div class="card__body">
+        <p class="eyebrow">Give the gift of Kelly's</p>
+        <h3 class="card__title">Gift Cards</h3>
+        <p class="muted" style="font-size:var(--text-sm)">Any amount. Redeemable across bistro, bar &amp; bottle shop.</p>
+        <button class="btn btn--gold btn--sm" style="margin-top:var(--space-4)">Buy now</button>
+      </div>
+    </article>
+  </div>
+
+  <div class="grid grid-2" style="margin-top:var(--space-8)">
+    <!-- menu list -->
+    <div class="card" style="cursor:default"><div class="card__body">
+      <p class="eyebrow">From the Bistro</p><h3 class="card__title">Menu items</h3>
+      <div class="menu-row">
+        <span class="menu-row__name">Chicken Parmigiana</span>
+        <span class="menu-row__lead"></span>
+        <span class="menu-row__price">$26</span>
+      </div>
+      <div class="menu-row">
+        <span class="menu-row__name">Grilled Barramundi <span class="chip chip--diet" style="margin-left:6px">GF</span></span>
+        <span class="menu-row__lead"></span>
+        <span class="menu-row__price">$32</span>
+      </div>
+      <div class="menu-row" style="border-bottom:none">
+        <span class="menu-row__name">Kids' Fish &amp; Chips</span>
+        <span class="menu-row__lead"></span>
+        <span class="menu-row__price">$12</span>
+      </div>
+    </div></div>
+    <!-- testimonial + event -->
+    <div class="grid" style="gap:var(--space-6)">
+      <figure class="quote" style="margin:0">
+        <div class="quote__mark" aria-hidden="true">&ldquo;</div>
+        <p class="stars" aria-label="5 out of 5 stars">★★★★★</p>
+        <blockquote style="margin:0;font-size:var(--text-lg);color:var(--ink-800)">Our whole family's local. The roast is the best in Casey.</blockquote>
+        <figcaption class="subtle" style="margin-top:var(--space-3)">— Marie D., Cranbourne</figcaption>
+      </figure>
+      <div class="event">
+        <div class="event__date"><span class="event__day">14</span><span class="event__mon">Sep</span></div>
+        <div>
+          <p class="eyebrow" style="color:var(--wine-600)">What's On</p>
+          <strong style="font-family:var(--font-display);font-size:var(--text-lg)">AFL Grand Final</strong>
+          <p class="subtle">Big screens on the deck · Book your table</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<!-- ===== FORMS ===== -->
+<section class="sg-section"><div class="wrap">
+  <p class="eyebrow">Forms</p><h2 class="sg-h">Function Enquiry</h2>
+  <div class="grid grid-2" style="align-items:start">
+    <form class="form-card" novalidate>
+      <div class="field">
+        <label for="name">Name <span class="req" aria-hidden="true">*</span></label>
+        <input class="input" id="name" name="name" type="text" placeholder="Your name" required />
+      </div>
+      <div class="grid grid-2">
+        <div class="field">
+          <label for="email">Email <span class="req" aria-hidden="true">*</span></label>
+          <input class="input" id="email" name="email" type="email" inputmode="email" placeholder="you@email.com" required />
+        </div>
+        <div class="field">
+          <label for="phone">Phone <span class="req" aria-hidden="true">*</span></label>
+          <input class="input" id="phone" name="phone" type="tel" inputmode="tel" placeholder="04__ ___ ___" required />
+        </div>
+      </div>
+      <div class="grid grid-2">
+        <div class="field">
+          <label for="date">Preferred date</label>
+          <input class="input" id="date" name="date" type="date" />
+        </div>
+        <div class="field">
+          <label for="occasion">Occasion</label>
+          <select class="input" id="occasion" name="occasion">
+            <option>Birthday</option><option>Engagement</option><option>Corporate / EOFY</option>
+            <option>Christmas function</option><option>Wake</option><option>Other</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label for="guests">Approx. guests</label>
+        <div class="stepper" role="group" aria-label="Number of guests">
+          <button type="button" aria-label="Decrease guests">−</button>
+          <span id="guests">40</span>
+          <button type="button" aria-label="Increase guests">+</button>
+        </div>
+      </div>
+      <div class="field">
+        <label for="msg">Anything else?</label>
+        <textarea class="input" id="msg" name="msg" placeholder="Tell us about your event…"></textarea>
+        <p class="help">We'll call you back within one business day.</p>
+      </div>
+      <label class="checkbox" style="margin-bottom:var(--space-5)">
+        <input type="checkbox" /> Keep me posted on specials &amp; events
+      </label>
+      <button class="btn btn--wine btn--lg" type="submit" style="width:100%">Send enquiry</button>
+    </form>
+
+    <!-- states reference -->
+    <div>
+      <div class="field">
+        <label for="ok">Default field</label>
+        <input class="input" id="ok" type="text" value="Looks good" />
+        <p class="help">Helper text sits below in stone-500.</p>
+      </div>
+      <div class="field">
+        <label for="bad">Field with error</label>
+        <input class="input input--error" id="bad" type="email" value="not-an-email" aria-invalid="true" aria-describedby="bad-err" />
+        <p class="err" id="bad-err">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" style="width:15px;height:15px"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+          Please enter a valid email address.
+        </p>
+      </div>
+      <p class="subtle">All inputs: 48px height, 16px text (no iOS zoom), green focus ring, visible labels, error = border + icon + text (never color alone).</p>
+    </div>
+  </div>
+</div></section>
+
+<!-- ===== FOOTER PREVIEW ===== -->
+<footer class="ftr">
+  <div class="wrap">
+    <div class="ftr__grid">
+      <div>
+        <p class="eyebrow" style="color:var(--brass-300)">Est. 1917</p>
+        <h3 style="font-family:var(--font-display);color:var(--cream-50);font-size:var(--text-3xl)">Kelly's Hotel</h3>
+        <p style="color:var(--cream-100);font-size:var(--text-sm);max-width:34ch">Cranbourne's local for four generations. Pull up a chair.</p>
+        <div class="row" style="margin-top:var(--space-4)">
+          <a class="btn btn--gold btn--sm" href="#">Book a Table</a>
+          <a class="btn btn--outline btn--sm" href="#" style="border-color:var(--brass-300);color:var(--cream-50)">Gift Cards</a>
+        </div>
+      </div>
+      <div><h4>Visit</h4><ul>
+        <li><a href="#">38–56 High St, Cranbourne</a></li>
+        <li><a href="#">Get directions &amp; parking</a></li>
+        <li><a href="#">Open 7 days · 10am–late</a></li>
+      </ul></div>
+      <div><h4>Explore</h4><ul>
+        <li><a href="#">Eat &amp; Drink</a></li>
+        <li><a href="#">Functions &amp; Events</a></li>
+        <li><a href="#">What's On</a></li>
+        <li><a href="#">Our Story</a></li>
+      </ul></div>
+      <div><h4>Connect</h4><ul>
+        <li><a href="tel:0359961004">(03) 5996 1004</a></li>
+        <li><a href="#">Facebook</a></li>
+        <li><a href="#">Instagram</a></li>
+        <li><a href="#">TripAdvisor</a></li>
+      </ul></div>
+    </div>
+    <div class="ftr__legal">
+      <span>© Kelly's Hotel · Liquor Licence 31909150</span>
+      <span>Responsible Gambling Code of Conduct · Privacy · Accessibility</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

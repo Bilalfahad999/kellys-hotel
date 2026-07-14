@@ -1,0 +1,113 @@
+/* ==========================================================================
+   Kelly's Hotel — Design Tokens (framework-agnostic source of truth)
+   Premium Australian Hospitality · Warm · Elegant · Timeless · Historic yet Modern
+   These CSS custom properties mirror tailwind.config.js so plain CSS,
+   Tailwind, and any component library stay in visual lockstep.
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400&family=Inter:wght@400;500;600;700&family=Marcellus&display=swap');
+
+:root {
+  /* ---- Brand: Heritage Green (primary) ---- */
+  --green-50:#EEF3EF; --green-100:#D6E2D9; --green-200:#ADC5B4; --green-300:#7FA389;
+  --green-400:#547E62; --green-500:#3B6248; --green-600:#2C4B38; --green-700:#21382A;
+  --green-800:#182A20; --green-900:#101C15;
+
+  /* ---- Accent: Antique Brass ---- */
+  --brass-50:#FBF6EC; --brass-100:#F4E8CF; --brass-200:#E8D0A1; --brass-300:#D9B573;
+  --brass-400:#C99E52; --brass-500:#B4863B; --brass-600:#987030; --brass-700:#785828;
+  --brass-800:#5A4220; --brass-900:#3D2D17;
+
+  /* ---- Secondary: Oxblood / Wine ---- */
+  --wine-50:#F7ECEC; --wine-100:#ECCFCF; --wine-200:#D89F9F; --wine-300:#C06F6F;
+  --wine-400:#A44A4A; --wine-500:#833333; --wine-600:#6B2A2A; --wine-700:#521F1F;
+  --wine-800:#3B1717; --wine-900:#260F0F;
+
+  /* ---- Warm neutrals ---- */
+  --cream-50:#FBF8F2; --cream-100:#F5EFE3; --cream-200:#EAE0CE;
+  --sand-300:#D9CBB2; --taupe-400:#B3A488; --stone-500:#857A66;
+  --ink-700:#4A423A; --ink-800:#2E2A24; --ink-900:#211E18;
+  --clay-400:#C87E5A; --clay-500:#B4623C;
+
+  /* ---- Semantic surface / text roles ---- */
+  --color-bg:            var(--cream-50);
+  --color-surface:       #FFFFFF;
+  --color-surface-muted: var(--cream-100);
+  --color-border:        var(--sand-300);
+  --color-border-strong: var(--taupe-400);
+
+  --color-text:          var(--ink-800);
+  --color-heading:       var(--ink-900);
+  --color-text-muted:    var(--ink-700);
+  --color-text-subtle:   var(--stone-500);
+  --color-text-invert:   var(--cream-50);
+
+  --color-primary:       var(--green-600);
+  --color-primary-hover: var(--green-700);
+  --color-accent:        var(--brass-500);
+  --color-accent-text:   var(--brass-700); /* brass legible as text on light */
+  --color-secondary:     var(--wine-600);
+
+  --color-success: var(--green-500);
+  --color-warning: var(--brass-500);
+  --color-danger:  var(--wine-400);
+
+  /* ---- Type ---- */
+  --font-display: 'Fraunces', Georgia, Cambria, serif;
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-script: 'Marcellus', 'Fraunces', serif;
+
+  --text-xs: 0.75rem;  --text-sm: 0.875rem; --text-base: 1rem;  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;  --text-2xl: 1.5rem;  --text-3xl: 1.875rem; --text-4xl: 2.25rem;
+  --text-5xl: 3rem;    --text-6xl: 3.75rem; --text-7xl: 4.5rem;
+
+  --leading-tight: 1.15; --leading-snug: 1.3; --leading-normal: 1.5; --leading-relaxed: 1.625;
+  --tracking-tight: -0.02em; --tracking-normal: 0; --tracking-wide: 0.08em; --tracking-widest: 0.18em;
+
+  /* ---- Spacing (4px base) ---- */
+  --space-1:0.25rem; --space-2:0.5rem;  --space-3:0.75rem; --space-4:1rem;
+  --space-5:1.25rem; --space-6:1.5rem;  --space-8:2rem;    --space-10:2.5rem;
+  --space-12:3rem;   --space-16:4rem;   --space-20:5rem;   --space-24:6rem;
+
+  /* ---- Radius ---- */
+  --radius-sm:0.25rem; --radius-md:0.5rem; --radius-lg:0.75rem;
+  --radius-xl:1rem; --radius-2xl:1.5rem; --radius-full:9999px;
+
+  /* ---- Elevation (warm-tinted) ---- */
+  --shadow-xs: 0 1px 2px 0 rgba(33,30,24,.05);
+  --shadow-sm: 0 1px 3px 0 rgba(33,30,24,.08), 0 1px 2px -1px rgba(33,30,24,.06);
+  --shadow-md: 0 4px 10px -2px rgba(33,30,24,.10), 0 2px 6px -2px rgba(33,30,24,.06);
+  --shadow-lg: 0 12px 24px -6px rgba(33,30,24,.12), 0 4px 8px -4px rgba(33,30,24,.07);
+  --shadow-xl: 0 24px 48px -12px rgba(33,30,24,.18);
+  --shadow-brass: 0 6px 20px -6px rgba(180,134,59,.45);
+
+  /* ---- Motion ---- */
+  --ease-warm: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 150ms; --dur: 200ms; --dur-slow: 300ms;
+
+  /* ---- Layout ---- */
+  --container: 80rem; --container-wide: 90rem; --prose: 68ch;
+
+  /* ---- Z-index scale ---- */
+  --z-dropdown:10; --z-sticky:20; --z-header:30; --z-overlay:40; --z-modal:50; --z-toast:60;
+}
+
+/* Optional dark "tavern" mode — deep green-black with brass, for late-night pages */
+.dark {
+  --color-bg:            var(--green-900);
+  --color-surface:       var(--green-800);
+  --color-surface-muted: #14231A;
+  --color-border:        #2C4030;
+  --color-text:          #E7EAE3;
+  --color-heading:       #F4F1E8;
+  --color-text-muted:    #BFC7BB;
+  --color-text-subtle:   #8FA090;
+  --color-primary:       var(--brass-400);
+  --color-primary-hover: var(--brass-300);
+  --color-accent:        var(--brass-400);
+  --color-accent-text:   var(--brass-300);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; scroll-behavior:auto !important; }
+}
